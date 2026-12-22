@@ -1,0 +1,27 @@
+# R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# renv library (renv.lock itself is tracked when present)
+renv/library/
+renv/staging/
+renv/local/
+
+# Input data and generated results: too large or reproducible
+data/raw/
+results/*
+!results/README.md
+figures/*
+!figures/README.md
+*.rds
+*.RDS
+*.rda
+*.h5
+Rplots.pdf
+
+# Operating system
+.DS_Store
+Thumbs.db
