@@ -1,0 +1,42 @@
+Gene,Disease,Module
+Actg1,"Baraitser-Winter syndrome",CD-M1
+Actg1,"NSHL",CD-M1
+Edn3,"Waardenburg syndrome",CD-M1
+Ednrb,"Waardenburg syndrome",CD-M1
+Hsd17b4,"Perrault syndrome",CD-M1
+Myo6,"NSHL",CD-M1
+Clrn1,"Usher syndrome",CD-M2
+Col9a2,"Stickler syndrome",CD-M2
+Eps8,"NSHL",CD-M2
+Gata3,"Hypoparathyroidism, SNHL, and renal dysplasia",CD-M2
+Gjb2,"NSHL",CD-M2
+Gjb2,"Skin phenotype and HL",CD-M2
+Otogl,"NSHL",CD-M2
+Six1,"Branchio-oto-renal syndrome",CD-M2
+Ush1c,"Usher syndrome",CD-M2
+Ush1c,"NSHL",CD-M2
+Cdc14a,"NSHL",CD-M3
+Cdc14a,"Hearing impairment and infertile male syndrome (HIIMS)",CD-M3
+Chd7,"CHARGE syndrome",CD-M3
+Eya1,"Branchio-oto-renal syndrome",CD-M3
+Pcdh15,"Usher syndrome",CD-M3
+Pcdh15,"NSHL",CD-M3
+Slitrk6,"Deafness and myopia",CD-M3
+Tecta,"NSHL",CD-M3
+Diaph3,"Auditory neuropathy spectrum disorder",CD-M4
+Dnmt1,"DNMT1 methylopathy",CD-M4
+Tubb4b,"Leber congenital amaurosis",CD-M4
+Ccdc50,"NSHL",CD-M5
+Hgf,"NSHL",CD-M5
+Ror1,"Hearing loss and auditory neuropathy",CD-M5
+Tmtc2,"NSHL",CD-M5
+Espn,"NSHL",CD-M6
+Gsdme,"NSHL",CD-M6
+Otoa,"NSHL",CD-M6
+Col11a2,"Otospondylomegaepiphyseal dysplasia",CD-M7
+Col11a2,"NSHL",CD-M7
+Homer2,"NSHL",CD-M7
+Lars2,"Perrault syndrome",CD-M7
+Pou3f4,"NSHL",CD-M7
+Snai2,"Waardenburg syndrome",CD-M7
+Crym,"NSHL",CD-M9

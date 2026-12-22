@@ -1,0 +1,52 @@
+# Settings for the software smoke test (see prepare_smoke_data.R). Cluster and
+# module labels are placeholders for the small dataset, not biological results.
+inherits: config/analysis.yml
+
+paths:
+  cao_cds: results/smoke/input/mock_cds.rds
+  sun_dir: results/smoke/input
+  objects: results/smoke/objects
+  tables: results/smoke/tables
+  tom: results/smoke/TOM
+  figures: results/smoke/figures
+  sessions: results/smoke/session_info
+
+sun_samples:
+  - {file: GSM5401072_E9_5_raw_count.csv.gz, day: "9.5"}
+  - {file: GSM5401073_E11_5_1_raw_count.csv.gz, day: "11.5"}
+  - {file: GSM5401076_E13_5_1_raw_count.csv.gz, day: "13.5"}
+  - {file: GSM5401077_E13_5_2_raw_count.csv.gz, day: "13.5"}
+
+markers:
+  workers: 8
+
+cell_types:
+  - Smoke 0 - Epithelial-like
+  - Smoke 1 - Mesenchyme-like
+  - Smoke 2 - Progenitor-like
+  - Smoke 3 - Neuron-like
+  - Smoke 4 - Macrophage-like
+
+subset:
+  otic_cell_type: Smoke 0 - Epithelial-like
+  otic_subclusters: ["0", "1"]
+  expected_cells: null
+
+# The small dataset gives 14 modules.
+module_colors:
+  CD-M11: "#999999"
+  CD-M12: "#AA7744"
+  CD-M13: "#779900"
+  CD-M14: "#005588"
+
+# Foxg1 is not assigned to a module in the small dataset; Fgf10 replaces it to
+# test the network step.
+network:
+  targets:
+    Foxg1: null
+    Fgf10: [CD-M3]
+
+go:
+  network_colors:
+    Foxg1: null
+    Fgf10: "#E41A1C"

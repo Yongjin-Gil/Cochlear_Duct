@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the article below.
+title: "Cochlear_Duct: analysis code for subdomain specification of the cochlear duct"
+type: software
+repository-code: "https://github.com/Yongjin-Gil/Cochlear_Duct"
+authors:
+  - {family-names: Gil, given-names: Yongjin}
+  - {family-names: Ryu, given-names: Jiho, orcid: "https://orcid.org/0009-0007-5763-7693"}
+  - {family-names: Yang, given-names: Hayoung, orcid: "https://orcid.org/0000-0001-7262-3037"}
+  - {family-names: Ma, given-names: Yechan}
+  - {family-names: Nam, given-names: Ki-Hoan}
+  - {family-names: Jang, given-names: Sung-Wuk}
+  - {family-names: Shim, given-names: Sungbo}
+preferred-citation:
+  type: article
+  title: "Molecular Characterization of Subdomain Specification of Cochlear Duct Based on Foxg1 and Gata3"
+  authors:
+    - {family-names: Gil, given-names: Yongjin}
+    - {family-names: Ryu, given-names: Jiho, orcid: "https://orcid.org/0009-0007-5763-7693"}
+    - {family-names: Yang, given-names: Hayoung, orcid: "https://orcid.org/0000-0001-7262-3037"}
+    - {family-names: Ma, given-names: Yechan}
+    - {family-names: Nam, given-names: Ki-Hoan}
+    - {family-names: Jang, given-names: Sung-Wuk}
+    - {family-names: Shim, given-names: Sungbo}
+  journal: International Journal of Molecular Sciences
+  year: 2024
+  volume: 25
+  issue: 23
+  start: 12700
+  doi: 10.3390/ijms252312700
+  url: "https://www.mdpi.com/1422-0067/25/23/12700"

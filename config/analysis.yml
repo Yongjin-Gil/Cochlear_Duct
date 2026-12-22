@@ -1,0 +1,110 @@
+# Parameters of the published analysis (IJMS 2024, 25(23), 12700).
+# Every value is copied from original/*.R unless a comment says otherwise.
+
+paths:
+  cao_cds: data/raw/cao_2019/Auditory_epithelial_trajectory_cds.RDS
+  sun_dir: data/raw/sun_2022
+  clingen_csv: data/Hearing_Loss_Genes_Clingen.csv
+  objects: results/objects
+  tables: results/tables
+  tom: results/TOM
+  figures: figures
+  sessions: results/session_info
+
+# original/3_hdWGCNA.R calls set.seed(12345). The other original scripts rely on
+# the seeds built into Seurat; here every step also starts from this value.
+seed: 12345
+
+sun_samples:
+  - {file: GSM5401072_E9_5_raw_count.csv.gz, day: "9.5"}
+  - {file: GSM5401073_E11_5_1_raw_count.csv.gz, day: "11.5"}
+  - {file: GSM5401074_E11_5_2_raw_count.csv.gz, day: "11.5"}
+  - {file: GSM5401075_E11_5_3_raw_count.csv.gz, day: "11.5"}
+  - {file: GSM5401076_E13_5_1_raw_count.csv.gz, day: "13.5"}
+  - {file: GSM5401077_E13_5_2_raw_count.csv.gz, day: "13.5"}
+  - {file: GSM5401078_E13_5_3_raw_count.csv.gz, day: "13.5"}
+  - {file: GSM5401079_E13_5_4_raw_count.csv.gz, day: "13.5"}
+
+stages: [E9.5, E10.5, E11.5, E12.5, E13.5]
+
+qc:
+  min_counts: 800      # keep nCount_RNA > 800
+  min_features: 200    # keep nFeature_RNA > 200
+  max_mito_percent: 10 # keep mitoRatio < 10
+  mito_pattern: "^mt-"
+
+integration:
+  npcs: 50             # the paper states 30 PCs; the code computes 50, uses 1:30
+  dims: 30
+  n_features: 3000
+  resolution: 0.03
+  future_max_gib: 2
+
+markers:
+  min_log2fc: 1
+  top_n: 5
+  workers: 1           # added in 2026: parallel sessions for the marker tests
+
+# Labels in cluster order 0-7. They are valid only for the published clustering;
+# script 01 stops when the number of clusters differs.
+cell_types:
+  - C0 - Osteoblasts
+  - C1 - Radial glial progenitor cells
+  - C2 - Otic epithelial cells
+  - C3 - Neuronal cells
+  - C4 - Inner ear glial cells
+  - C5 - Blood cells
+  - C6 - Endothelial-haematopoietic cells
+  - C7 - Macrophages
+
+subset:
+  otic_cell_type: C2 - Otic epithelial cells # original: SCT_snn_res.0.03 == 2
+  # Clusters of the re-clustered otic subset that were carried forward. The
+  # paper does not mention this selection (docs/paper-code-mapping.md, D1).
+  otic_subclusters: ["2", "3"]
+  stage: E13.5
+  expected_cells: 2095 # reported in the paper; a mismatch raises a warning
+  # Commented out in the original; the paper reports them (Figure S3A).
+  extra_resolutions: [0.1, 0.5]
+
+wgcna:
+  name: CD
+  threads: 8
+  metacell_k: 25
+  metacell_max_shared: 10
+  network_type: signed
+  module_prefix: CD-M
+  n_hubs: 10
+  n_score_genes: 25
+  umap_edge_prop: 0.1
+  radar_genes: [Foxg1, Gata3, Otx2, Bmp4, Sox2, Fgf10]
+
+module_colors:
+  CD-M1: "#FF7F00"
+  CD-M2: "#4DAF4A"
+  CD-M3: "#E41A1C"
+  CD-M4: "#33CCCC"
+  CD-M5: "#003333"
+  CD-M6: "#FF9999"
+  CD-M7: "#333366"
+  CD-M8: "#6666CC"
+  CD-M9: "#CC6699"
+  CD-M10: "#660066"
+
+network:
+  min_correlation: 0.15
+  alpha: 0.05
+  n_partners: 20
+  targets:
+    Foxg1: [CD-M3, CD-M6]
+    Gata3: [CD-M2]
+
+go:
+  p_cutoff: 0.01
+  q_cutoff: 0.05
+  show_category: 20
+  modules: [CD-M1, CD-M2, CD-M3, CD-M4, CD-M5, CD-M6, CD-M7, CD-M8, CD-M9]
+  # GO input for Figure 4D-E: target plus partners ranked by correlation. This
+  # is a longer list than the 20 partners drawn in Figure 4B-C.
+  n_network_genes: 50
+  network_colors: {Foxg1: "#E41A1C", Gata3: "#4DAF4A"}
